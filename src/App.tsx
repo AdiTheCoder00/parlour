@@ -8,9 +8,11 @@ import { Work } from '@/components/site/Work'
 import { Visit } from '@/components/site/Visit'
 import { Footer } from '@/components/site/Footer'
 import { QuickBar } from '@/components/site/QuickBar'
+import { useLenis } from '@/lib/use-lenis'
 
 export default function App() {
   useScrollReveal()
+  useLenis()
 
   return (
     <>

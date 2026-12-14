@@ -9,6 +9,7 @@ import '@fontsource/outfit/latin-500.css'
 import '@fontsource/playfair-display/latin-400.css'
 import '@fontsource/playfair-display/latin-400-italic.css'
 import '@fontsource/playfair-display/latin-500.css'
+import 'lenis/dist/lenis.css'
 
 import './index.css'
 
