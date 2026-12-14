@@ -20,7 +20,17 @@ function todayIso() {
 
 function readDate(value: string) {
   const [year, month, day] = value.split('-').map(Number)
-  return new Date(year, month - 1, day)
+  if (!year || !month || !day) return null
+
+  const date = new Date(year, month - 1, day)
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null
+  }
+  return date
 }
 
 export function BookingForm() {
@@ -40,12 +50,13 @@ export function BookingForm() {
     }
 
     const chosen = readDate(date)
-    if (Number.isNaN(chosen.getTime())) {
+    if (!chosen) {
       setError('Please choose a valid date.')
       return
     }
 
-    if (chosen < readDate(min)) {
+    const earliest = readDate(min)
+    if (!earliest || chosen < earliest) {
       setError('Please choose a date from today onward.')
       return
     }

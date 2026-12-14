@@ -17,9 +17,8 @@ export function Services() {
           </h2>
         </div>
         <p className="section-aside">
-          The profile highlights show the four main kinds of work: hair cutting, bridal makeup,
-          hairstyles, make-up work, mehandi and tattoo art. Call or message to check dates and
-          prices.
+          Bridal and occasion makeup, hair, mehandi and tattoo art. Ask us about availability and
+          pricing for the look you have in mind.
         </p>
       </div>
 

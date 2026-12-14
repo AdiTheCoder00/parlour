@@ -63,8 +63,8 @@
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --shadow-soft: 0 30px 60px -38px rgba(44, 26, 33, 0.55);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --t: 320ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t: 420ms;
   --pad: clamp(20px, 6vw, 88px);
 }
 
@@ -421,7 +421,7 @@ p {
   font-style: italic;
   font-size: 1.05rem;
   color: var(--ink);
-  animation: slide 46s linear infinite;
+  animation: slide 58s linear infinite;
 }
 
 .marquee-track i {
@@ -724,7 +724,7 @@ p {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 2px;
-  transition: transform 620ms var(--ease);
+  transition: transform 760ms var(--ease);
 }
 
 .shot:hover img {
@@ -941,13 +941,15 @@ p {
 /* ---------- reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 640ms var(--ease), transform 640ms var(--ease);
+  transform: translateY(12px);
+  transition: opacity 760ms var(--ease), transform 760ms var(--ease);
+  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 /* ---------- responsive ---------- */
@@ -1164,3 +1166,67 @@ p {
     transform: none;
   }
 }
+
+/* A quieter finish: let the salon's photographs and work carry the page. */
+.hero {
+  align-items: center;
+}
+
+.hero-media img {
+  box-shadow: 0 18px 42px -34px rgba(44, 26, 33, 0.5);
+}
+
+.hero-media a:focus-visible,
+.bridal-media a:focus-visible,
+.shot a:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.shot:nth-child(even) {
+  margin-top: clamp(18px, 2.6vw, 34px);
+}
+
+.row:hover h3 {
+  color: var(--rose-deep);
+}
+
+.booking {
+  border-color: rgba(251, 247, 244, 0.24);
+}
+
+.booking-form input,
+.booking-form select {
+  min-height: 46px;
+}
+
+@media (max-width: 980px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shot:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .shot:nth-child(3n) {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    transition: none;
+  }
+}
+

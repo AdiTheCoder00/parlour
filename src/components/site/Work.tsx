@@ -30,8 +30,8 @@ export function Work() {
             <img
               src={item.src}
               alt={item.alt}
-              width={800}
-              height={1000}
+              width={361}
+              height={640}
               loading="lazy"
             />
           )
