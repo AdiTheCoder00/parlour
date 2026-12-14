@@ -40,8 +40,8 @@
   --color-input: var(--line);
   --color-ring: var(--rose);
 
-  --font-sans: 'Outfit', -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
   --color-ink: var(--ink);
   --color-paper: var(--bg);

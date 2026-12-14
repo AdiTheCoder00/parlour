@@ -4,33 +4,13 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { functions, PHONE } from '@/data'
-
-const dateWords = new Intl.DateTimeFormat('en-IN', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-})
+import { makeBookingMessage, parseBookingDate } from '@/lib/booking'
 
 function todayIso() {
   const now = new Date()
   const month = String(now.getMonth() + 1).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
   return `${now.getFullYear()}-${month}-${day}`
-}
-
-function readDate(value: string) {
-  const [year, month, day] = value.split('-').map(Number)
-  if (!year || !month || !day) return null
-
-  const date = new Date(year, month - 1, day)
-  if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
-  ) {
-    return null
-  }
-  return date
 }
 
 export function BookingForm() {
@@ -49,13 +29,13 @@ export function BookingForm() {
       return
     }
 
-    const chosen = readDate(date)
+    const chosen = parseBookingDate(date)
     if (!chosen) {
       setError('Please choose a valid date.')
       return
     }
 
-    const earliest = readDate(min)
+    const earliest = parseBookingDate(min)
     if (!earliest || chosen < earliest) {
       setError('Please choose a date from today onward.')
       return
@@ -63,14 +43,7 @@ export function BookingForm() {
 
     setError('')
 
-    const lines = [
-      'Hello Classic Beauty Salon, I would like to book a date.',
-      name.trim() ? `Name: ${name.trim()}` : '',
-      `Event date: ${dateWords.format(chosen)}`,
-      `Type of function: ${event}`,
-    ].filter(Boolean)
-
-    const url = `https://wa.me/${PHONE.replace('+', '')}?text=${encodeURIComponent(lines.join('\n'))}`
+    const url = `https://wa.me/${PHONE.replace('+', '')}?text=${encodeURIComponent(makeBookingMessage(name, chosen, event))}`
     window.location.assign(url)
   }
 
