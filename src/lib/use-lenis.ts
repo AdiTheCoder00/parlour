@@ -8,6 +8,7 @@ export function useLenis() {
     if (motionPreference.matches) return
 
     const lenis = new Lenis({
+      autoRaf: true,
       duration: 1.05,
       smoothWheel: true,
       anchors: true,
